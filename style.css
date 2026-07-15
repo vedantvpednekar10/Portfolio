@@ -59,6 +59,9 @@
   }
 
   .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; position:relative; z-index:1; }
+  @media (min-width:1440px){ .wrap{ max-width:1340px; padding:0 40px; } }
+  @media (min-width:1800px){ .wrap{ max-width:1560px; padding:0 48px; } }
+  @media (min-width:2200px){ .wrap{ max-width:1760px; } }
 
   /* =========================================================
      NAV
@@ -537,3 +540,48 @@
   }
 
   .fill-in{ color:var(--accent-2); }
+
+  /* =========================================================
+     LARGE SCREEN SCALE-UP — laptop/desktop monitors have a lot
+     more room, so bump text and component sizes up proportionally
+     instead of leaving everything small in a wide empty canvas
+     ========================================================= */
+  @media (min-width:1440px){
+    body{ font-size:17px; }
+    .nav-links a{ font-size:13.5px; }
+    .hero-sub{ font-size:18.5px; max-width:560px; }
+    .section-title{ font-size:clamp(1.8rem, 2.6vw, 3rem); }
+    .section-desc{ font-size:17px; max-width:600px; }
+
+    .skills-strip-stage{ height:190px; }
+    .skill-chip{ width:172px; height:88px; }
+    .skill-chip-name{ font-size:1.3rem; }
+    .skill-chip.skill-divider .skill-chip-name{ font-size:14px; }
+
+    .project-name{ font-size:1.7rem; }
+    .project-desc{ font-size:16px; }
+    .project-bullets li{ font-size:16px; }
+    .stack-pill{ font-size:12px; padding:5px 12px; }
+    .project-status, .project-index{ font-size:12px; }
+
+    .t-role{ font-size:1.3rem; }
+    .t-org{ font-size:15px; }
+    .t-desc{ font-size:15.5px; }
+    .t-bullets li{ font-size:15.5px; }
+    .t-period{ font-size:13px; }
+
+    .contact-big{ font-size:clamp(1.8rem, 2.4vw, 3.2rem); }
+    .contact-value{ font-size:1.2rem; }
+    .contact-label{ font-size:13px; }
+
+    .orbit-card{ width:min(460px, 84vw); }
+    .orbit-card-wide{ width:min(760px, 90vw); }
+  }
+  @media (min-width:1800px){
+    body{ font-size:18px; }
+    .hero-sub{ font-size:20px; }
+    .skill-chip{ width:188px; height:94px; }
+    .skill-chip-name{ font-size:1.4rem; }
+    .project-desc, .project-bullets li{ font-size:17px; }
+    .t-desc, .t-bullets li{ font-size:16.5px; }
+  }

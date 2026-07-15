@@ -231,7 +231,7 @@ function hl(text){
     s.tags.forEach(t => flat.push({ type: 'skill', name: t, color }));
   });
   const n = flat.length;
-  const SLOT = 168;        // tight spacing between chip centers
+  const SLOT = window.innerWidth >= 1800 ? 210 : (window.innerWidth >= 1440 ? 192 : 168); // tight spacing between chip centers, scaled up on large screens
   const total = n * SLOT;
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -277,7 +277,10 @@ function hl(text){
 
   stage.addEventListener('mouseenter', () => hovered = true);
   stage.addEventListener('mouseleave', () => hovered = false);
+
+  let suppressNextClick = false;
   stage.addEventListener('click', () => {
+    if(suppressNextClick){ suppressNextClick = false; return; }
     locked = !locked;
     stage.classList.toggle('locked', locked);
   });
@@ -285,6 +288,30 @@ function hl(text){
     e.preventDefault();
     offsetPx += (e.deltaY !== 0 ? e.deltaY : e.deltaX);
   }, { passive: false });
+
+  // touch support: touching pauses it, dragging scrubs through skills,
+  // lifting your finger resumes the auto-flow (no lasting "stuck" pause)
+  let touchStartX = 0, touchStartOffset = 0, touchDragged = false;
+  stage.addEventListener('touchstart', (e) => {
+    hovered = true;
+    touchDragged = false;
+    touchStartX = e.touches[0].clientX;
+    touchStartOffset = offsetPx;
+  }, { passive: true });
+
+  stage.addEventListener('touchmove', (e) => {
+    const dx = touchStartX - e.touches[0].clientX;
+    if(Math.abs(dx) > 5){
+      touchDragged = true;
+      offsetPx = touchStartOffset + dx;
+      e.preventDefault(); // stop the page from scrolling once it's clearly a horizontal drag
+    }
+  }, { passive: false });
+
+  stage.addEventListener('touchend', () => {
+    hovered = false;
+    if(touchDragged){ suppressNextClick = true; }
+  });
 
   frame();
 })();
