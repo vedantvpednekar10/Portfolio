@@ -170,6 +170,17 @@ const CONTENT = {
   ],
   experience: [
     {
+      period: "Jul 2026 — Present",
+      role: "Backend / AI Engineer",
+      org: "ZenZiee, Corp. · Syracuse, NY · Remote",
+      bullets: [
+        "Develop backend services and authenticated admin APIs in Go for user management, activity workflows, technical reporting, and abuse-report handling.",
+        "Analyze AWS architecture and service usage to identify cost-optimization opportunities while maintaining scalability, reliability, and secure secret management.",
+        "Collaborate across backend, AWS, and AI workstreams to design cloud-native integrations, service workflows, and production-ready application capabilities.",
+        "Research and evaluate agentic AI approaches for future product features, focusing on technical feasibility, reliability, and production readiness."
+      ]
+    },
+    {
       period: "Nov 2025 — May 2026",
       role: "AI Engineer — Albany Health Management Platform",
       org: "iConsult Collaborative at Syracuse University · Syracuse, NY",
