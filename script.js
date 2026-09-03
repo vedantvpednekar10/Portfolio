@@ -5,12 +5,100 @@
    ============================================================= */
 const CONTENT = {
   skills: [
-    { cat: "Languages", tags: ["C", "C++", "Python", "Java", "JavaScript", "SQL"] },
-    { cat: "Frameworks / Tools", tags: ["React.js", "Node.js", "Express.js", "LangChain", "LangGraph", "TensorFlow", "Scikit-Learn"] },
-    { cat: "Cloud / DevOps", tags: ["AWS", "Lambda", "Bedrock", "EC2", "S3", "Git", "GitHub", "Linux"] },
-    { cat: "Databases", tags: ["MySQL", "MongoDB"] }
+
+    {
+      cat: "Languages",
+      tags: ["Go", "Python", "C++", "Java", "JavaScript", "TypeScript", "SQL"]
+    },
+
+    {
+      cat: "Frameworks / Backend",
+      tags: [
+        "React.js",
+        "Next.js",
+        "FastAPI",
+        "Node.js",
+        "Express.js",
+        "LangChain",
+        "LangGraph"
+      ]
+    },
+
+    {
+      cat: "AI / ML",
+      tags: [
+        "RAG",
+        "Agentic AI",
+        "PyTorch",
+        "TensorFlow",
+        "Scikit-Learn",
+        "FAISS",
+        "OpenAI",
+        "Anthropic"
+      ]
+    },
+
+    {
+      cat: "Cloud / DevOps",
+      tags: [
+        "AWS",
+        "Lambda",
+        "Bedrock",
+        "EC2",
+        "ECS",
+        "S3",
+        "CDK",
+        "Docker",
+        "Kubernetes",
+        "Git",
+        "GitHub",
+        "Linux"
+      ]
+    },
+
+    {
+      cat: "Databases / Systems",
+      tags: [
+        "MySQL",
+        "MongoDB",
+        "DynamoDB",
+        "Redis",
+        "TCP/IP",
+        "Distributed Systems"
+      ]
+    }
   ],
   projects: [
+    {
+      status: "PUBLIC REPO",
+
+      name: "Mini Redis — Distributed Systems Engineer",
+
+      period: "Aug 2026 – Sep 2026",
+
+      bullets: [
+        "Built a Redis-compatible in-memory database from scratch in Go, implementing a TCP server and RESP protocol parsing for standard Redis client compatibility.",
+
+        "Designed concurrent client handling using goroutines and sync.RWMutex, enabling multiple clients to safely read and modify shared in-memory state.",
+
+        "Implemented Strings, Hashes, TTL expiration, and Sorted Sets backed by a hash map and probabilistic skip list for O(1) score lookups and average O(log n) updates.",
+
+        "Developed durable snapshot persistence with temporary-file writes, fsync, and atomic rename to restore database state after server restarts.",
+
+        "Implemented asynchronous master-replica replication with full initial synchronization followed by real-time propagation of write commands."
+      ],
+
+      stack: [
+        "Go",
+        "TCP/IP",
+        "RESP",
+        "Goroutines",
+        "Skip Lists",
+        "Replication"
+      ],
+
+      repo: "https://github.com/vedantvpednekar10/mini-redis"
+    },
     {
       status: "PUBLIC REPO",
       name: "LangChain Chatbot — AI Agent Developer",
