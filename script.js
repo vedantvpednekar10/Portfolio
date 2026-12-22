@@ -71,6 +71,21 @@ const CONTENT = {
   projects: [
     {
       status: "PUBLIC REPO",
+      name: "Found It — Document Intelligence System",
+      period: "Dec 2026",
+      bullets: [
+        "Developed a full-stack RAG application supporting document-grounded conversational AI and intelligent search across PDFs exceeding 300 pages and 71,000 words.",
+        "Engineered a hybrid retrieval pipeline combining BM25, BGE embeddings and Reciprocal Rank Fusion, achieving 99.43% Recall@5 on a synthetic benchmark.",
+        "Integrated MiniLM Cross-Encoder reranking, improving Top-1 retrieval accuracy from 90.29% to 95.43% and reducing first-result errors by 52.94%.",
+        "Implemented Gemini-powered Q&A with source-grounded responses, conversational follow-ups, OCR fallback and interactive word-level citation highlighting.",
+        "Built an automated evaluation pipeline executing 800 search requests across 200 questions and four retrieval strategies, measuring accuracy, recall and RMSE.",
+        "Designed a session-isolated, in-memory architecture with automatic expiration, document replacement and stale-request invalidation."
+      ],
+      stack: ["Python", "FastAPI", "React", "TypeScript", "Gemini", "RAG", "BGE", "BM25", "ONNX", "PyMuPDF"],
+      repo: "https://github.com/vedantvpednekar10/Contract-Intelligence-System---Found-It"
+    },
+    {
+      status: "PUBLIC REPO",
 
       name: "Mini Redis — Distributed Systems Engineer",
 
